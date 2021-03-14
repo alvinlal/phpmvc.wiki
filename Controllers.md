@@ -101,13 +101,13 @@ class SiteController extends Controller {
 ```
 
 
-### setLayout
+## setLayout
 
 Uses `alvin\phpmvc\View::setLayout` for specifying a layout file for rendering views.
 
 :point_right: By default, the name of the layout file is index
 
-:point_right: The layout files must be stored in views/layouts folder
+:point_right: The name of the layout passed in must be relative to view/layouts folder.
 
 ```php
 // controllers/SiteController.php
@@ -118,10 +118,14 @@ namespace app\controllers;
 use alvin\phpmvc\Controller;
 
 class SiteController extends Controller {
-	public function index(Request $request,Response $response) {
-		come to here after writing about view method
+	public function dashboard(Request $request,Response $response) {
+		$this->setLayout('dashboard'); // sets view/layouts/dashboard as layout
+                return $this->render('adminDashBoard');
 	}
 }
 ```
 
+See here for more info on how to write a layout file.
+
+## setSession
 
