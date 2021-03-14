@@ -8,6 +8,8 @@ The following code is an example of a very basic route.
 ```php
 //index.php
 
+<?php
+
 include_once './vendor/autoload.php';
 
 use alvin\phpmvc\Application;
@@ -40,6 +42,8 @@ Route params can be defined by enclosing the parameters inside ``{}``
 
 ```php
 //index.php
+
+<?php
 
 include_once './vendor/autoload.php';
 
@@ -85,6 +89,47 @@ $app->get('/',function (){
 
 Name of a view that is located inside the views folder can be passed, that view will be rendered and returned when route is requested by the client.
 
+:point_right: The view must be located inside view folder inside the root directory of the application.
+
 ```php
 $app->get('/','index'); // Renders index.php inside views folder and returns html to the client
 ```
+
+### Controller class and method
+
+An array containing name of the controller class as the first element and method name inside the controller class as the second element can be passed. The specified method will be executed when corresponding route is requested by the client.
+
+```php
+//index.php
+
+<?php
+
+
+include_once './vendor/autoload.php';
+
+use alvin\phpmvc\Application;
+use app\controllers\SiteController;
+
+$app = new Application(__DIR__);
+
+$app->get('/',[SiteController::class,'index']); // will run SiteController::index when this route is invoked
+
+$app->run();
+```
+
+
+```php
+// controllers/SiteController.php
+
+<?php
+
+namespace app\controllers;
+
+class SiteController {
+	public function index() {
+		return "hello world";
+	}
+}
+```
+
+
