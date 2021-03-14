@@ -116,7 +116,7 @@ $app->get('/',[SiteController::class,'index']); // will run SiteController::inde
 
 $app->run();
 ```
-
+See Controllers for more info.
 
 ```php
 // controllers/SiteController.php
