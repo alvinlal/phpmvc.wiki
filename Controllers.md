@@ -194,4 +194,37 @@ class AuthController extends Controller {
 	}
 }
 ```
+## flash
 
+Uses `alvin\phpmvc\Session::flash` for setting a  message in the $_SESSION global that will be destroyed after current request. Usually used for displaying flash messages on views.
+
+`Arguments` : key and value of the flash message
+
+```php
+// controllers/AuthController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class AuthController extends Controller {
+	public function signup(Request $request,Response $response) {
+	     $this->flash('signupSuccess','Signup Successfull');
+             return $this->render('signup');
+	}
+}
+```
+
+You can access the flash message in the views from $_FLASH object.
+
+```php
+// views/signup.php
+
+<?php if (isset($_FLASH['signupSuccess'])): ?>
+        <p>Signup was successfull!</p>
+    <?php endif?
+
+<?php
+
+```
