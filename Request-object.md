@@ -47,3 +47,52 @@ class SiteController extends Controller {
 ## input
 
 Returns a particular value from `$_POST` or `$_GET` superglobals, these also include csrf token and multipart/formdata contraire to `getBody()`.
+
+## query
+
+Returns a query parameter with a particular key.
+
+```php
+// controllers/SiteController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class SiteController extends Controller {
+	public function index(Request $request,Response $response) {
+		$age=$request->query('age'); 
+                 return "your age is $age"; 
+	}
+}
+```
+
+The above code returns 19 when the url is /?age=19
+
+:point_right: This method returns false if passed in key is not present in query string
+
+## getCookie
+
+Returns a paricular cookie value.
+
+```php
+// controllers/SiteController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class SiteController extends Controller {
+	public function login(Request $request,Response $response) {
+		if(!$request->getCookie('csrfToken')){
+                  return "Invalid csrf token";
+                }
+                 return "login succes";
+ 	}
+}
+```
+:point_right: This method returns null if cookie is not found.
+
+
