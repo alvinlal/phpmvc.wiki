@@ -216,7 +216,7 @@ class AuthController extends Controller {
 }
 ```
 
-You can access the flash message in the views from $_FLASH object.
+You can access the flash message in the views from `$_FLASH` object.
 
 ```php
 // views/signup.php
