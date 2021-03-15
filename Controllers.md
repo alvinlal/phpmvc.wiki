@@ -129,3 +129,69 @@ See here for more info on how to write a layout file.
 
 ## setSession
 
+Uses `alvin\phpmvc\Session::setSession` for setting a session
+
+`Arguments` : key and value.
+
+```php
+// controllers/AuthController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class AuthController extends Controller {
+	public function login(Request $request,Response $response) {
+	      $this->setSession("loginTime",date());
+	}
+}
+```
+
+## getSession
+
+Uses `alvin\phpmvc\Session::getSession` for retrieving a session
+
+`Arguments` : key of the session to retrieve.
+
+```php
+// controllers/AuthController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class AuthController extends Controller {
+	public function isLogedIn(Request $request,Response $response) {
+	      $isLogedIn = $this->getSession("userId");
+              if($isLogedIn){
+                  return "You are logged in";
+              }
+              return "You are not logged in";
+	}
+}
+```
+:point_right: getSession returns false if provided key is not found in $_SESSION global
+
+## removeSession
+
+Uses `alvin\phpmvc\Session::removeSession` for removing a session
+
+Completely destroys current php session.
+
+```php
+// controllers/AuthController.php
+
+<?php
+
+namespace app\controllers;
+use alvin\phpmvc\Controller;
+
+class AuthController extends Controller {
+	public function logout(Request $request,Response $response) {
+	     $this->removeSession();
+	}
+}
+```
+
