@@ -6,3 +6,7 @@
 * [Controllers](https://github.com/alvinlal/phpmvc/wiki/Controllers)
 
 * [Middlewares](https://github.com/alvinlal/phpmvc/wiki/Middlewares)
+
+* [Request object](https://github.com/alvinlal/phpmvc/wiki/Request-object)
+
+* [Response object](https://github.com/alvinlal/phpmvc/wiki/Response-object)
