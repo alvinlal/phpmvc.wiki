@@ -10,3 +10,5 @@
 * [Request object](https://github.com/alvinlal/phpmvc/wiki/Request-object)
 
 * [Response object](https://github.com/alvinlal/phpmvc/wiki/Response-object)
+
+* [Model](https://github.com/alvinlal/phpmvc/wiki/Model)
