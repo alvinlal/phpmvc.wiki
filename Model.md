@@ -160,8 +160,27 @@ class User extends Model {
          }
 }
 ```
+## upload
 
+stores a file to the server.
 
+Takes uploadpath and filename as arguments
+
+```php
+
+//models/User.php
+
+<?php
+
+namespace app\models;
+use alvin\phpmvc\Model;
+
+class User extends Model {
+        public function upload(){
+            return $this->upload(__DIR__.'/uploads,'image');
+         }
+}
+```
 
 
 
