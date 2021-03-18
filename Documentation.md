@@ -12,3 +12,5 @@
 * [Response object](https://github.com/alvinlal/phpmvc/wiki/Response-object)
 
 * [Model](https://github.com/alvinlal/phpmvc/wiki/Model)
+
+* [Environment variables](https://github.com/alvinlal/phpmvc/wiki/Environment-variables)
