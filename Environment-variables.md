@@ -58,4 +58,4 @@ ENV=production
 :point_right: if no value is provided for ENV, development will be assumed.
 
 
-
+:point_right: refer here to read more about error handling in different environments.
